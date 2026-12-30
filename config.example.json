@@ -1,0 +1,10 @@
+{
+  "listen": ":443",
+  "website": "http://127.0.0.1:8080",
+  "certificate": "/etc/letsencrypt/live/www.example.com/fullchain.pem",
+  "private_key": "/etc/letsencrypt/live/www.example.com/privkey.pem",
+  "redirect_http": ":80",
+  "hostname": "www.example.com",
+  "require_quantum_safe": false,
+  "status": "127.0.0.1:9100"
+}

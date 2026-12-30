@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateway demo | Kunji</title>
+<meta name="description" content="The same website before and after a quantum-safe gateway, with results you can repeat on your own computer.">
+<meta property="og:title" content="Gateway demo | Kunji">
+<meta property="og:description" content="The same website before and after a quantum-safe gateway, with results you can repeat on your own computer.">
+<meta property="og:image" content="https://vineet05k.github.io/kunji/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcf7e8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/lattice.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- STATUS NOTICE: remove this block from every page once you may take paid work -->
+<div class="notice"><div class="wrap"><p>Kunji is being set up. It is not a registered company yet and is not taking paid work.</p></div></div>
+<!-- END STATUS NOTICE -->
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#08744f"/><path d="M20 14V50M20 32L44 14M20 32L44 50" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="44" cy="32" r="5" fill="#ffe88a"/></svg>Kunji</a><nav aria-label="Main"><ul><li><a href="solutions.html">Services</a></li><li><a href="gateway.html" aria-current=page>Demo</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="check.html">Check</a></li><li><a href="team.html">Team</a></li></ul></nav><a class="btn sm" href="contact.html">Contact</a></div></header>
+<main id="main">
+<section class="dark pagehead"><canvas data-lattice aria-hidden="true"></canvas><div class="wrap"><h1>The same website, before and after</h1><p class="lead">We ran the demonstration on 30 December 2026. You can repeat every step on your own computer.</p></div></section>
+<section class="band"><div class="wrap"><div class="shots"><figure><img src="assets/demo-before.png" width="1720" height="1000" alt="Demo website page saying: Not quantum-safe. You opened the website directly."><figcaption><strong>Before.</strong> The browser connected with X25519.</figcaption></figure><figure><img src="assets/demo-after.png" width="1720" height="1000" alt="Demo website page saying: Quantum-safe connection. You came through the gateway, and your browser supports ML-KEM."><figcaption><strong>After.</strong> The browser connected with X25519MLKEM768.</figcaption></figure></div>
+<div class="scroll stack"><table class="stackable"><thead><tr><th>What the checker reported</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Result</th><td class="risk" data-l="Before: "><strong>Not yet ready</strong></td><td class="safe" data-l="After: "><strong>Key exchange ready</strong></td></tr><tr><th scope="row">Key exchange offered</th><td data-l="Before: ">X25519 and P-256 only</td><td data-l="After: ">X25519MLKEM768</td></tr><tr><th scope="row">Protocol</th><td data-l="Before: ">TLS 1.3</td><td data-l="After: ">TLS 1.3</td></tr><tr><th scope="row">Certificate</th><td data-l="Before: ">ECDSA 384</td><td data-l="After: ">ECDSA 384, unchanged</td></tr></tbody></table></div></div></section>
+<section class="band tin"><div class="wrap cols"><div><h2>Run it yourself</h2><p>You need <a href="https://go.dev/dl/">Go 1.25 or later</a>, Python 3.8 or later, and the project files.</p></div><div><pre><code>cd tools/pqc-gateway
+go test ./...
+go run . demo</code></pre><ol class="plain"><li>Open https://localhost:9443. This is the old website, with no protection added.</li><li>Open https://localhost:8443. This is the same website through the gateway.</li><li>Press Ctrl+C to stop.</li></ol><p>Your browser will warn about the certificate because it was made on your computer for the demo. Continue past the warning only for these two addresses.</p><h3 style="margin-top:32px">Confirm it with the checker</h3><pre style="margin-top:14px"><code>python tools/pqc_check.py localhost:9443 localhost:8443</code></pre></div></div></section>
+<section class="band"><div class="wrap cols"><h2>What must happen before real use</h2><dl class="rows"><div><dt>Independent review</dt><dd>A security team that did not build it checks the code and tries to break it.</dd></div><div><dt>Load test</dt><dd>It is measured at the traffic level of the real website.</dd></div><div><dt>Certificates</dt><dd>The whole certificate chain is checked. CERT-In advises P-384 or stronger in place of P-256.</dd></div><div><dt>Running it safely</dt><dd>Monitoring, a second gateway in case one fails, and a tested way to switch back.</dd></div></dl></div></section>
+<section class="dark end"><canvas data-lattice aria-hidden="true"></canvas><div class="wrap"><h2>We are looking for one organisation to run the first pilot</h2><p class="lead">Four weeks, on a test copy of one non-critical website. You keep the report, including what did not work.</p><div class="actions"><a class="btn" href="contact.html">Discuss a pilot</a><a class="btn line" href="solutions.html">See how it works</a></div></div></section>
+</main>
+<footer class="dark"><div class="wrap footgrid"><div><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#08744f"/><path d="M20 14V50M20 32L44 14M20 32L44 50" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="44" cy="32" r="5" fill="#ffe88a"/></svg>Kunji</a><p>Kunji is the Hindi word for key.</p><p>This site sets no cookies and collects no information about you. Nothing here is a security audit, certification or legal advice.</p></div><ul><li><a href="solutions.html">Services</a></li><li><a href="gateway.html">Demo</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="check.html">Check</a></li><li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li></ul><ul><li><a href="mailto:vineet05k@gmail.com?subject=Kunji">vineet05k@gmail.com</a></li><li><a href="contact.html#report">Report a security fault</a></li></ul></div></footer>
+</body>
+</html>
